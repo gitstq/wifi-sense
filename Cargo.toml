@@ -1,0 +1,51 @@
+[package]
+name = "wifi-sense"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+# Core dependencies
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.32", features = ["full"] }
+
+# API dependencies
+axum = { version = "0.7", features = ["macros"] }
+# axum-extra = { version = "0.9", features = ["ws"] }
+tower-http = { version = "0.5", features = ["cors"] }
+
+# Database dependencies
+sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio"] }
+
+# Logging dependencies
+log = "0.4"
+env_logger = "0.11"
+
+# Signal processing dependencies
+nalgebra = "0.32"
+ndarray = "0.15"
+# numpy = "0.20"
+
+# Hardware dependencies
+esp-idf-sys = { version = "0.34", optional = true }
+
+# Local dependencies
+wifi-sense-api = { path = "./wifi-sense-api" }
+
+[features]
+default = []
+esp32 = ["esp-idf-sys"]
+
+[workspace]
+members = [
+    "wifi-sense-core",
+    "wifi-sense-signal",
+    "wifi-sense-model",
+    "wifi-sense-api",
+    "wifi-sense-config",
+    "wifi-sense-db",
+    "wifi-sense-esp32",
+    "wifi-sense-hw-utils"
+]

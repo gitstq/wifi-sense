@@ -1,0 +1,52 @@
+# Rust build artifacts
+target/
+
+# Cargo lock file (optional)
+# Cargo.lock
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+logs/
+*.log
+
+# Database files
+*.db
+*.sqlite
+
+# Build files
+build/
+dist/
+
+# Temporary files
+tmp/
+temp/
+
+# ESP32 firmware files
+firmware/build/
+firmware/sdkconfig.old
+
+# Node.js files (for frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker files
+docker-compose.override.yml
